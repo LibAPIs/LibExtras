@@ -18,13 +18,25 @@ public class LibExtrasStreams {
 	 * 
 	 * @param in the input stream
 	 * @return the data read
-	 * @throws IOException failure opening stream
+	 * @throws IOException processing failure
 	 */
 	public static String readStream(InputStream in) throws IOException {
+		return readStream(in, 256);
+	}
+
+	/**
+	 * Read a complete InputStream for its contents.
+	 * 
+	 * @param in    the input stream
+	 * @param chunk number of bytes to read per chunk
+	 * @return the data read
+	 * @throws IOException processing failure
+	 */
+	public static String readStream(InputStream in, int chunk) throws IOException {
 
 		int read = 0;
 		String out = "";
-		byte[] buff = new byte[256];
+		byte[] buff = new byte[chunk];
 		while ((read = in.read(buff)) > 0) {
 			out += new String(buff, 0, read);
 		}

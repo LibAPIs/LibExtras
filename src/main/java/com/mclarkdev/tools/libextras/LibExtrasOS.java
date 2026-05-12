@@ -10,6 +10,8 @@ import java.net.UnknownHostException;
  * LibExtras // LibExtrasOS
  * 
  * A collection of tools for working with the Operating System.
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibExtrasOS {
 

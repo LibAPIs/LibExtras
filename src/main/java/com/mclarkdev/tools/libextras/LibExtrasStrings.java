@@ -1,10 +1,11 @@
-
 package com.mclarkdev.tools.libextras;
 
 /**
  * LibExtras // LibExtrasStrings
  * 
  * A collection of tools for working with Strings.
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibExtrasStrings {
 

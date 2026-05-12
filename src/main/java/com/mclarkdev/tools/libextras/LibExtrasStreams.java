@@ -10,6 +10,8 @@ import java.io.InputStream;
  * LibExtras // LibExtrasStreams
  * 
  * A collection of tools for working with Streams.
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibExtrasStreams {
 

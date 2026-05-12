@@ -1,13 +1,20 @@
 package com.mclarkdev.tools.libextras;
 
+import java.io.InputStream;
 import java.security.MessageDigest;
 
 /**
  * LibExtras // LibExtrasHashes
  * 
  * A collection of tools for generating checksums.
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibExtrasHashes {
+
+	public enum HashType {
+		MD5, SHA1, SHA256;
+	}
 
 	/**
 	 * Generate an MD5 checksum of the given string.
@@ -15,8 +22,8 @@ public class LibExtrasHashes {
 	 * @param in raw data
 	 * @return md5 checksum
 	 */
-	public static String sumMD5(String in) {
-		return sumMD5(in.getBytes());
+	public static String checksum(HashType type, String in) {
+		return checksum(type, in.getBytes());
 	}
 
 	/**
@@ -25,38 +32,31 @@ public class LibExtrasHashes {
 	 * @param in raw data
 	 * @return md5 checksum
 	 */
-	public static String sumMD5(byte[] in) {
+	public static String checksum(HashType type, byte[] in) {
 
 		try {
-			MessageDigest md = MessageDigest.getInstance("MD5");
+			MessageDigest md = MessageDigest.getInstance(type.toString());
 			return LibExtrasStrings.bytesToHex(md.digest(in));
 		} catch (Exception e) {
 			return null;
 		}
 	}
 
-	/**
-	 * Generate a SHA-256 checksum of the given string..
-	 * 
-	 * @param in raw data
-	 * @return md5 checksum
-	 */
-	public static String sumSHA256(String in) {
-		return sumSHA256(in.getBytes());
-	}
+	public static String checksum(HashType type, InputStream in) {
 
-	/**
-	 * Generate a SHA-256 checksum of the given byte array.
-	 * 
-	 * @param in raw data
-	 * @return md5 checksum
-	 */
-	public static String sumSHA256(byte[] in) {
+		byte[] bytes = new byte[1024];
 
 		try {
-			MessageDigest md = MessageDigest.getInstance("SHA-256");
-			return LibExtrasStrings.bytesToHex(md.digest(in));
-		} catch (Exception e) {
+			MessageDigest md = MessageDigest.getInstance(type.toString());
+
+			while (in.read(bytes) > 0) {
+				md.update(bytes);
+			}
+
+			byte[] checksum = md.digest();
+
+			return LibExtrasStrings.bytesToHex(checksum);
+		} catch (Throwable e) {
 			return null;
 		}
 	}

@@ -10,7 +10,7 @@ Include the library in your project by adding the following dependency to your p
 <dependency>
 	<groupId>com.mclarkdev.tools</groupId>
 	<artifactId>libextras</artifactId>
-	<version>1.7.0</version>
+	<version>1.7.1-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -22,10 +22,10 @@ Generate checksums of data.
 
 ```
 // MD5 Checksum
-String md5  = LibExtrasHashes.sumMD5("test");
+String md5  = LibExtrasHashes.checksum(LibExtrasHashes.HashType.MD5, "test");
 
 // SHA-256 Checksum
-String sha = LibExtrasHashes.sumSHA256("test");
+String sha = LibExtrasHashes.checksum(LibExtrasHashes.HashType.SHA256, "test");
 ```
 
 ### OS Utilities

@@ -1,5 +1,8 @@
 package com.mclarkdev.tools.libextras.test;
 
+import java.io.ByteArrayInputStream;
+import java.util.Arrays;
+
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -7,6 +10,18 @@ import com.mclarkdev.tools.libextras.LibExtrasHashes;
 import com.mclarkdev.tools.libextras.LibExtrasHashes.HashType;
 
 public class TestChecksums {
+
+	@Test
+	public void streamChecksumMatchesBytesAcrossBufferBoundaries() {
+		for (int length : new int[] { 0, 1, 1023, 1024, 1025, 2049 }) {
+			byte[] data = new byte[length];
+			Arrays.fill(data, (byte) 42);
+			for (HashType type : HashType.values()) {
+				Assert.assertEquals(LibExtrasHashes.checksum(type, data),
+						LibExtrasHashes.checksum(type, new ByteArrayInputStream(data)));
+			}
+		}
+	}
 
 	@Test
 	public void testMD5Sum() {

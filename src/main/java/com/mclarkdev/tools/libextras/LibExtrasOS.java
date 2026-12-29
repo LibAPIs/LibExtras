@@ -18,7 +18,7 @@ public class LibExtrasOS {
 	/**
 	 * Returns the system host-name.
 	 * 
-	 * @return system hostname
+	 * @return system hostname or {@code "UnKnown"} if lookup fails
 	 */
 	public static String getHostname() {
 
@@ -64,9 +64,10 @@ public class LibExtrasOS {
 	}
 
 	/**
-	 * Returned true if running on an x64 JVM, false if x86.
-	 * 
-	 * @return running as x86_64
+	 * Checks the architecture name for the substring {@code 64}. This also
+	 * matches non-x86 architectures such as {@code aarch64}.
+	 *
+	 * @return whether {@code os.arch} contains {@code 64}
 	 */
 	public static boolean isX86_64() {
 
@@ -74,11 +75,13 @@ public class LibExtrasOS {
 	}
 
 	/**
-	 * Writes a PID file to the specified path.
-	 * 
-	 * @param pidPath path of PID file
-	 * @param pidFile name of PID file
-	 * @return the PID file
+	 * Attempts to create the directory and replace any existing PID file.
+	 * Writes the value from {@link #getPID()} as UTF-8. Errors suppressed by
+	 * {@link java.io.PrintWriter} are not checked.
+	 *
+	 * @param pidPath directory for the PID file
+	 * @param pidFile file name within the directory
+	 * @return the file, or {@code null} if opening or writing it throws an exception
 	 */
 	public static File writePIDFile(String pidPath, String pidFile) {
 
@@ -110,7 +113,7 @@ public class LibExtrasOS {
 	/**
 	 * Gets the current PID.
 	 * 
-	 * @return current PID
+	 * @return parsed process ID or {@code -1} if the JVM name has no numeric prefix before {@code @}
 	 */
 	public static int getPID() {
 
@@ -129,9 +132,9 @@ public class LibExtrasOS {
 	}
 
 	/**
-	 * Returns true if the current environment supports signals.
-	 * 
-	 * @return signals supported
+	 * Uses the operating system name as a signal support heuristic.
+	 *
+	 * @return {@code false} on Windows and {@code true} otherwise
 	 */
 	public static boolean supportsSignals() {
 

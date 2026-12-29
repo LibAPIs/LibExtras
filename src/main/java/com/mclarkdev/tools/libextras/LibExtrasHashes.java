@@ -12,25 +12,33 @@ import java.security.MessageDigest;
  */
 public class LibExtrasHashes {
 
+	/** Digest algorithms available for checksums. */
 	public enum HashType {
-		MD5, SHA1, SHA256;
+		/** MD5 digest. */
+		MD5,
+		/** SHA-1 digest. */
+		SHA1,
+		/** SHA-256 digest. */
+		SHA256;
 	}
 
 	/**
-	 * Generate a checksum of the given string.
-	 * 
-	 * @param in raw data
-	 * @return hexadecimal checksum
+	 * Computes a hexadecimal checksum.
+	 *
+	 * @param type digest algorithm
+	 * @param in text encoded with the platform default charset
+	 * @return hexadecimal digest or {@code null} if digest computation fails
 	 */
 	public static String checksum(HashType type, String in) {
 		return checksum(type, in.getBytes());
 	}
 
 	/**
-	 * Generate a checksum of the given byte array.
-	 * 
-	 * @param in raw data
-	 * @return hexadecimal checksum
+	 * Computes a hexadecimal checksum.
+	 *
+	 * @param type digest algorithm
+	 * @param in bytes to digest
+	 * @return hexadecimal digest or {@code null} if digest computation fails
 	 */
 	public static String checksum(HashType type, byte[] in) {
 
@@ -42,6 +50,13 @@ public class LibExtrasHashes {
 		}
 	}
 
+	/**
+	 * Computes a hexadecimal checksum.
+	 *
+	 * @param type digest algorithm
+	 * @param in stream read to EOF and left open for the caller
+	 * @return hexadecimal digest or {@code null} if reading or digest computation fails
+	 */
 	public static String checksum(HashType type, InputStream in) {
 
 		byte[] bytes = new byte[1024];

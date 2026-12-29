@@ -17,17 +17,38 @@ import java.nio.charset.Charset;
  */
 public class LibExtrasStreams {
 
-	/** Read and close the stream using the platform default charset. */
+	/**
+	 * Reads and closes the stream using the platform default charset.
+	 *
+	 * @param in input stream to decode
+	 * @return the complete decoded text
+	 * @throws IOException if reading or closing fails
+	 */
 	public static String readStream(InputStream in) throws IOException {
 		return readStream(in, 256);
 	}
 
-	/** Read and close the stream using the platform default charset. */
+	/**
+	 * Reads and closes the stream using the platform default charset.
+	 *
+	 * @param in input stream to decode
+	 * @param chunk positive buffer size in characters
+	 * @return the complete decoded text
+	 * @throws IOException if reading or closing fails
+	 * @throws IllegalArgumentException if the buffer size is not positive
+	 */
 	public static String readStream(InputStream in, int chunk) throws IOException {
 		return readStream(in, chunk, Charset.defaultCharset());
 	}
 
-	/** Read and close the stream using the specified charset. */
+	/**
+	 * Reads and closes the stream using the specified charset.
+	 *
+	 * @param in input stream to decode
+	 * @param charset encoding used to decode the stream
+	 * @return the complete decoded text
+	 * @throws IOException if reading or closing fails
+	 */
 	public static String readStream(InputStream in, Charset charset) throws IOException {
 		return readStream(in, 256, charset);
 	}
@@ -39,6 +60,7 @@ public class LibExtrasStreams {
 	 * @param chunk positive size of the character buffer
 	 * @param charset encoding of the stream
 	 * @return the decoded text
+	 * @throws IllegalArgumentException if the buffer size is not positive
 	 * @throws IOException if reading or closing fails
 	 */
 	public static String readStream(InputStream in, int chunk, Charset charset) throws IOException {

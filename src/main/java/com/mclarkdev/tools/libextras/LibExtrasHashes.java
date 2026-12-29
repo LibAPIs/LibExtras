@@ -17,20 +17,20 @@ public class LibExtrasHashes {
 	}
 
 	/**
-	 * Generate an MD5 checksum of the given string.
+	 * Generate a checksum of the given string.
 	 * 
 	 * @param in raw data
-	 * @return md5 checksum
+	 * @return hexadecimal checksum
 	 */
 	public static String checksum(HashType type, String in) {
 		return checksum(type, in.getBytes());
 	}
 
 	/**
-	 * Generate an MD5 checksum of the given byte array.
+	 * Generate a checksum of the given byte array.
 	 * 
 	 * @param in raw data
-	 * @return md5 checksum
+	 * @return hexadecimal checksum
 	 */
 	public static String checksum(HashType type, byte[] in) {
 
@@ -49,8 +49,9 @@ public class LibExtrasHashes {
 		try {
 			MessageDigest md = MessageDigest.getInstance(type.toString());
 
-			while (in.read(bytes) > 0) {
-				md.update(bytes);
+			int count;
+			while ((count = in.read(bytes)) != -1) {
+				md.update(bytes, 0, count);
 			}
 
 			byte[] checksum = md.digest();

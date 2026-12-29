@@ -5,6 +5,8 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
 
 /**
  * LibExtras // LibExtrasStreams
@@ -15,36 +17,43 @@ import java.io.InputStream;
  */
 public class LibExtrasStreams {
 
-	/**
-	 * Read a complete InputSteam for its contents.
-	 * 
-	 * @param in the input stream
-	 * @return the data read
-	 * @throws IOException processing failure
-	 */
+	/** Read and close the stream using the platform default charset. */
 	public static String readStream(InputStream in) throws IOException {
 		return readStream(in, 256);
 	}
 
-	/**
-	 * Read a complete InputStream for its contents.
-	 * 
-	 * @param in    the input stream
-	 * @param chunk number of bytes to read per chunk
-	 * @return the data read
-	 * @throws IOException processing failure
-	 */
+	/** Read and close the stream using the platform default charset. */
 	public static String readStream(InputStream in, int chunk) throws IOException {
+		return readStream(in, chunk, Charset.defaultCharset());
+	}
 
-		int read = 0;
-		String out = "";
-		byte[] buff = new byte[chunk];
-		while ((read = in.read(buff)) > 0) {
-			out += new String(buff, 0, read);
+	/** Read and close the stream using the specified charset. */
+	public static String readStream(InputStream in, Charset charset) throws IOException {
+		return readStream(in, 256, charset);
+	}
+
+	/**
+	 * Decode the entire stream, keeping partial characters across reads.
+	 *
+	 * @param in stream to read and close
+	 * @param chunk positive size of the character buffer
+	 * @param charset encoding of the stream
+	 * @return the decoded text
+	 * @throws IOException if reading or closing fails
+	 */
+	public static String readStream(InputStream in, int chunk, Charset charset) throws IOException {
+		if (chunk <= 0) {
+			throw new IllegalArgumentException("chunk must be positive");
 		}
-		in.close();
-
-		return out;
+		try (InputStreamReader reader = new InputStreamReader(in, charset)) {
+			char[] buffer = new char[chunk];
+			StringBuilder out = new StringBuilder();
+			int read;
+			while ((read = reader.read(buffer)) != -1) {
+				out.append(buffer, 0, read);
+			}
+			return out.toString();
+		}
 	}
 
 	/**
